@@ -380,6 +380,9 @@ h1,h2,h3{letter-spacing:-.025em}
 .cat h2{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;text-transform:none;font-size:1.6rem;letter-spacing:-.03em;color:var(--ink);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .cat h2 .ico{color:var(--basil)}
 .catnote{font-size:.9rem;margin-top:8px}
+.subcat{display:flex;align-items:center;gap:9px;margin:24px 0 0;color:var(--ink);font-size:1.05rem;font-weight:800;letter-spacing:-.015em}
+.subcat .ico{width:32px;height:32px;flex:none}
+.subcat+.grid{margin-top:10px}
 .grid{gap:14px;margin-top:16px}
 .item{border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh-1);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
 @media(hover:hover){.item:hover:not(:disabled){transform:translateY(-3px);box-shadow:var(--sh-2);border-color:color-mix(in srgb,var(--basil) 35%,var(--line))}.item:hover:not(:disabled) .tile i{transform:scale(1.1)}}
@@ -532,6 +535,7 @@ const CATS=[
   {id:'pasteis',nome:'Pastéis',emoji:'pastel'},
   {id:'panquecas',nome:'Panquecas',emoji:'panqueca',nota:'Preço por unidade.'},
   {id:'tira',nome:'Tira-gosto',emoji:'🍟'},
+  {id:'refris',nome:'Refrigerantes',emoji:'refri',nota:'Garrafas de 1 litro e latas, separadas por formato.'},
   {id:'sucos',nome:'Sucos e vitaminas',emoji:'copo',nota:'Escolha entre suco e vitamina ao abrir o item.'},
   {id:'jarras',nome:'Jarra de suco',emoji:'jarra'}
 ];
@@ -551,6 +555,30 @@ function ico(e){
     const c=a||'#F5A524';
     return S0+`<path d="M16 10H48L44 56Q43.6 58 41.6 58H22.4Q20.4 58 20 56Z" fill="#EAF6FB" fill-opacity=".7" stroke="#7FA7B8" stroke-width="2.6" stroke-linejoin="round"/><path d="M18.6 25Q25.3 22.4 32 25T45.4 25L43.3 54.6Q43.1 56.2 41.5 56.2H22.5Q20.9 56.2 20.7 54.6Z" fill="${c}"/><path d="M18.7 25Q25.3 22.4 32 25T45.3 25" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.8"/><path d="M37 4L41 38" stroke="#EF5B5B" stroke-width="3.4" stroke-linecap="round"/><path d="M22.6 15L24.4 49" stroke="#fff" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/><circle cx="29" cy="40" r="1.6" fill="#fff" fill-opacity=".5"/><circle cx="35" cy="47" r="1.2" fill="#fff" fill-opacity=".5"/>`+S1;
   }
+  const lata=(c)=>{const b=c||'#C1121F';return `<ellipse cx="32" cy="58.5" rx="15" ry="2.2" fill="#000" fill-opacity=".13"/>`+
+    `<path d="M19 16H45V52Q45 56 41 56H23Q19 56 19 52Z" fill="${b}"/>`+
+    `<rect x="19" y="27" width="26" height="15" fill="#FBF6EE"/>`+
+    `<rect x="19" y="27" width="26" height="2.6" fill="${b}"/>`+
+    `<rect x="19" y="39.4" width="26" height="2.6" fill="${b}"/>`+
+    `<path d="M39 16H45V52Q45 56 41 56H39Z" fill="#000" fill-opacity=".17"/>`+
+    `<ellipse cx="32" cy="16" rx="13" ry="3.6" fill="#DCE3E8"/>`+
+    `<ellipse cx="32" cy="16.4" rx="10.4" ry="2.6" fill="#AEB9C2"/>`+
+    `<rect x="27.5" y="14.2" width="9" height="3.4" rx="1.7" fill="#8D99A3"/>`+
+    `<rect x="22.4" y="19" width="2.8" height="33" rx="1.4" fill="#fff" fill-opacity=".42"/>`+
+    `<circle cx="26" cy="47.5" r="1.5" fill="#fff" fill-opacity=".5"/><circle cx="31" cy="50.5" r="1.1" fill="#fff" fill-opacity=".45"/><circle cx="36.5" cy="48" r="1.3" fill="#fff" fill-opacity=".4"/>`;};
+  const garrafa=(c)=>{const b=c||'#C1121F';return `<ellipse cx="32" cy="58.5" rx="14" ry="2.2" fill="#000" fill-opacity=".13"/>`+
+    `<path d="M28 5H36V10Q36 14 41 18Q46 22 46 29V50Q46 56 40 56H24Q18 56 18 50V29Q18 22 23 18Q28 14 28 10Z" fill="${b}"/>`+
+    `<rect x="18" y="31" width="28" height="16" fill="#FBF6EE"/>`+
+    `<rect x="18" y="31" width="28" height="2.6" fill="${b}"/>`+
+    `<rect x="18" y="44.4" width="28" height="2.6" fill="${b}"/>`+
+    `<path d="M40 18Q46 22 46 29V50Q46 56 40 56H38V18Z" fill="#000" fill-opacity=".17"/>`+
+    `<rect x="26.5" y="1.5" width="11" height="6.5" rx="2" fill="#2A2E33"/>`+
+    `<rect x="27.6" y="7" width="8.8" height="3" fill="#2A2E33"/>`+
+    `<path d="M23.5 21Q21 26 21 32V47" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>`+
+    `<circle cx="35" cy="50" r="1.3" fill="#fff" fill-opacity=".4"/>`;};
+  if(k==='lata')return S0+lata(a||'#C1121F')+S1;
+  if(k==='garrafa')return S0+garrafa(a||'#C1121F')+S1;
+  if(k==='refri')return S0+`<g transform="translate(-6.5 18) scale(.62)">${garrafa(a||'#C1121F')}</g><g transform="translate(19.5 13) scale(.72)">${lata(a||'#C1121F')}</g>`+S1;
   if(k==='pizza'){
     const t=a||'queijo',choc=t==='chocolate';
     let g=`<ellipse cx="32" cy="60.5" rx="22" ry="2.4" fill="#000" fill-opacity=".12"/><circle cx="32" cy="33" r="27.5" fill="#D98F38"/><path d="M9.5 24A25 25 0 0 1 28 6.2" fill="none" stroke="#F2BE66" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><circle cx="32" cy="33" r="27.5" fill="none" stroke="#B26D20" stroke-width="1.6"/>`;
@@ -638,6 +666,7 @@ const PQ=(id,nome,preco)=>({id,cat:'panquecas',nome,desc:'',preco,tags:[],emoji:
 const TG=(id,nome,preco,e)=>({id,cat:'tira',nome,desc:'',preco,tags:[],emoji:e});
 const SU=(id,nome,s,v,cor)=>({id,cat:'sucos',nome,desc:'',tam:{Suco:s,Vitamina:v},tags:[],emoji:'copo:'+cor});
 const JA=(id,nome,preco,cor)=>({id,cat:'jarras',nome:'Jarra de '+nome,desc:'',preco,tags:[],emoji:'jarra:'+cor});
+const RF=(id,nome,cor,op)=>({id,cat:'refris',nome,desc:'',tam:op,tags:[Object.keys(op)[0]],emoji:(op['1 Litro']?'garrafa':'lata')+':'+cor});
 const MENU=[
   P('pz-calabresa',"Calabresa","Massa, molho, queijo, calabresa, tomate, azeitona, orégano, cebola",[36, 42, 48, 69]),
   P('pz-bolhonesa',"Bolhonesa","Massa, molho, queijo, carne no molho vermelho, queijo parmesão, azeitona, orégano, cebola",[38, 48, 54, 70]),
@@ -717,11 +746,22 @@ const MENU=[
   JA('ja-goiaba',"Goiaba",23,'#EF6C8D'),
   JA('ja-caja',"Cajá",25,'#F9C846'),
   JA('ja-maracuja',"Maracujá",28,'#F5B21A'),
-  JA('ja-cupuacu',"Cupuaçu",25,'#EADBB8')
+  JA('ja-cupuacu',"Cupuaçu",25,'#EADBB8'),
+
+  RF('rf-pepsi',"Pepsi",'#1B4FA0',{'1 Litro':10}),
+  RF('rf-fanta-laranja',"Fanta Laranja",'#EF6C1A',{'1 Litro':10}),
+  RF('rf-guarana',"Guaraná",'#1F6B3A',{'1 Litro':10}),
+  RF('rf-coca-zero',"Coca-Cola Zero",'#17181C',{'1 Litro':12}),
+  RF('rf-coca-zero-lata',"Coca-Cola Zero",'#17181C',{'Lata':6}),
+  RF('rf-coca-normal',"Coca-Cola",'#C1121F',{'Lata':6}),
+  RF('rf-fanta-uva',"Fanta Uva",'#6A2C91',{'Lata':6}),
+  RF('rf-fanta-laranja-lata',"Fanta Laranja",'#EF6C1A',{'Lata':6}),
+  RF('rf-guarana-lata',"Guaraná",'#1F6B3A',{'Lata':6}),
+  RF('rf-sprite',"Sprite",'#1E8A4C',{'Lata':6})
 ];
 const ADDONS={
   sanduiches:[{n:"Carne de sol",p:5},{n:"Carne",p:5},{n:"Ovo",p:5},{n:"Bacon",p:5},{n:"Filé boi",p:5},{n:"Filé frango",p:5},{n:"Queijo",p:5},{n:"Presunto",p:5},{n:"Batata palha",p:5},{n:"Salsicha",p:5},{n:"Frango",p:5},{n:"Catupiri",p:5}],
-  pizzas:[],pasteis:[],panquecas:[],tira:[],sucos:[],jarras:[]
+  pizzas:[],pasteis:[],panquecas:[],tira:[],refris:[],sucos:[],jarras:[]
 };
 const OBS_PH={pizzas:'Ex.: sem cebola, bem assada',sanduiches:'Ex.: sem tomate, sem pepino'};
 
@@ -819,7 +859,8 @@ function chipsInit(){
 }
 function card(raw){
   const it=eff(raw);
-  const price=it.tam?`<span class="from">a partir de </span>${money(Math.min(...Object.values(it.tam)))}`:money(it.preco);
+  const sizes=it.tam?Object.keys(it.tam):[];
+  const price=it.tam?(sizes.length>1?`<span class="from">a partir de </span>${money(Math.min(...Object.values(it.tam)))}`:money(it.tam[sizes[0]])):money(it.preco);
   const tags=(it.off?['Esgotado']:it.tags).map(t=>`<span class="tag${t==='Esgotado'?' off':''}">${esc(t)}</span>`).join('');
   return `<button class="item" type="button" data-open="${it.id}" ${it.off?'disabled':''}>
     <span class="txt"><span>${tags}</span><h3>${esc(it.nome)}</h3><p>${esc(it.desc)}</p><span class="price">${price}</span></span>
@@ -830,7 +871,12 @@ function renderMenu(){
   CATS.forEach(c=>{
     const items=MENU.filter(i=>i.cat===c.id&&(!term||norm(i.nome+' '+i.desc+' '+c.nome).includes(term)));
     if(!items.length)return;any=true;
-    html+=`<section class="cat${c.id==='combos'?' combos':''}" id="cat-${c.id}" data-cat="${c.id}"><h2>${ico(c.emoji)} ${c.nome}</h2>${c.nota&&!term?`<p class="catnote">${c.nota}</p>`:''}<div class="grid">${items.map(card).join('')}</div></section>`;
+    const groups=c.id==='refris'?[
+      {nome:'Garrafas de 1 litro',icone:'garrafa:#C1121F',itens:items.filter(i=>i.tam&&i.tam['1 Litro']!=null)},
+      {nome:'Latas',icone:'lata:#C1121F',itens:items.filter(i=>i.tam&&i.tam.Lata!=null)}
+    ].filter(g=>g.itens.length):[{nome:'',itens:items}];
+    const grids=groups.map(g=>`${g.nome?`<h3 class="subcat">${ico(g.icone)}<span>${g.nome}</span></h3>`:''}<div class="grid">${g.itens.map(card).join('')}</div>`).join('');
+    html+=`<section class="cat${c.id==='combos'?' combos':''}" id="cat-${c.id}" data-cat="${c.id}"><h2>${ico(c.emoji)} ${c.nome}</h2>${c.nota&&!term?`<p class="catnote">${c.nota}</p>`:''}${grids}</section>`;
   });
   $('#menu').innerHTML=any?html:`<div class="empty"><p class="big">🔎</p><p><b>Nada encontrado para “${esc(query)}”.</b></p><p>Confira a grafia ou escolha uma categoria acima.</p></div>`;
   observe();
@@ -1042,14 +1088,15 @@ function applyCoupon(){
 }
 function drawItems(){
   $('#cItems').innerHTML=cart.map((l,i)=>`<div class="li"><div><b>${esc(l.label)}</b>${l.size?`<span class="sub">${esc(l.size)}</span>`:''}${l.extras.length?`<span class="sub">+ ${l.extras.map(esc).join(', ')}</span>`:''}${l.obs?`<span class="sub">Obs.: ${esc(l.obs)}</span>`:''}</div><div class="side"><b>${money(l.unit*l.qty)}</b><div class="step"><button type="button" data-dec="${i}" aria-label="Diminuir ${esc(l.label)}">−</button><span>${l.qty}</span><button type="button" data-inc="${i}" aria-label="Aumentar ${esc(l.label)}">+</button></div><button class="rm" type="button" data-rm="${i}">Remover</button></div></div>`).join('');
-  const hasDrink=cart.some(l=>byId(l.id)&&(byId(l.id).cat==='sucos'||byId(l.id).cat==='jarras'));
-  const dr=MENU.filter(x=>(x.cat==='sucos'||x.cat==='jarras')&&!eff(x).off);
+  const hasDrink=cart.some(l=>byId(l.id)&&(byId(l.id).cat==='sucos'||byId(l.id).cat==='jarras'||byId(l.id).cat==='refris'));
+  const dr=MENU.filter(x=>(x.cat==='sucos'||x.cat==='jarras'||x.cat==='refris')&&!eff(x).off);
   const chip=(id,sz,txt,pr)=>`<button class="btn line sm" type="button" data-quick="${id}|${esc(sz)}">${esc(txt)} · ${money(pr)}</button>`;
   const rowS=dr.filter(x=>x.cat==='sucos').map(x=>chip(x.id,'Suco',eff(x).nome,eff(x).tam.Suco)).join('');
   const rowV=dr.filter(x=>x.cat==='sucos').map(x=>chip(x.id,'Vitamina',eff(x).nome,eff(x).tam.Vitamina)).join('');
   const rowJ=dr.filter(x=>x.cat==='jarras').map(x=>chip(x.id,'',eff(x).nome.replace(/^Jarra de /,''),eff(x).preco)).join('');
+  const rowR=dr.filter(x=>x.cat==='refris').map(x=>{const it=eff(x),k=Object.keys(it.tam)[0];return chip(x.id,k,it.nome,it.tam[k])}).join('');
   const sec=(t,r)=>r?`<p class="uplab">${t}</p><div class="scroll">${r}</div>`:'';
-  $('#cUp').innerHTML=(!hasDrink&&dr.length)?`<div class="up"><p>Que tal uma bebida para acompanhar?</p>${sec('Sucos',rowS)}${sec('Vitaminas',rowV)}${sec('Jarras de suco',rowJ)}</div>`:'';
+  $('#cUp').innerHTML=(!hasDrink&&dr.length)?`<div class="up"><p>Que tal uma bebida para acompanhar?</p>${sec('Refrigerantes',rowR)}${sec('Sucos',rowS)}${sec('Vitaminas',rowV)}${sec('Jarras de suco',rowJ)}</div>`:'';
   drawFree();
 }
 function drawFree(){
